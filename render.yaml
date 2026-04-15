@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: signeasy-esignature-demo
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: CLIENT_ID
+        sync: false
+      - key: CLIENT_SECRET
+        sync: false
+      - key: PORT
+        value: 3000
