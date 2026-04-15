@@ -2,16 +2,20 @@
 
 > A minimal single-page app demonstrating a complete eSignature workflow -- upload, send, sign, track, and download -- powered by the [Signeasy API](https://docs.signeasy.com/).
 
+**Live Demo:** [https://signeasy-esignature-demo.onrender.com](https://signeasy-esignature-demo.onrender.com)
+
 ![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-5.x-000000?logo=express&logoColor=white)
 ![Signeasy API](https://img.shields.io/badge/Signeasy%20API-v3-blue)
 ![License](https://img.shields.io/badge/License-ISC-yellow)
+![Deploy](https://img.shields.io/badge/Hosted%20on-Render-46E3B7?logo=render&logoColor=white)
 
 ---
 
 ## Table of Contents
 
 - [Overview](#overview)
+- [Live Demo](#live-demo)
 - [How It Works](#how-it-works)
 - [Getting Started](#getting-started)
 - [Usage](#usage)
@@ -35,6 +39,16 @@ This project is a demo application built to integrate with the **Signeasy eSigna
 5. **Download** the signed document with an audit trail certificate
 
 The frontend is vanilla HTML/CSS/JS with no build tools. The backend is a lightweight Node.js/Express server that acts as a secure proxy to the Signeasy API, keeping all credentials server-side.
+
+---
+
+## Live Demo
+
+The app is deployed and publicly accessible at:
+
+**[https://signeasy-esignature-demo.onrender.com](https://signeasy-esignature-demo.onrender.com)**
+
+> **Note:** The app is hosted on Render's free tier. The first request may take ~30 seconds to wake up if the service has been idle.
 
 ---
 
@@ -77,8 +91,8 @@ The Client ID and Client Secret never leave the server. The Express backend obta
 ### 1. Clone the repo
 
 ```bash
-git clone <your-repo-url>
-cd <your-repo-folder>
+git clone https://github.com/MJ1608/signeasy-esignature-demo.git
+cd signeasy-esignature-demo
 ```
 
 ### 2. Install dependencies
@@ -129,7 +143,7 @@ npm run dev
 
 ### Step 1 -- Upload
 
-- Open the app at `http://localhost:3000`
+- Open the app at [https://signeasy-esignature-demo.onrender.com](https://signeasy-esignature-demo.onrender.com) (or `http://localhost:3000` if running locally)
 - Drag and drop a file into the upload area, or click to browse
 - Supported: **PDF, DOC, DOCX, PNG, JPG** (max 25 MB)
 - Click **Upload Document**
@@ -172,6 +186,7 @@ Use the **Look Up Existing Envelope** section at the bottom of the page to check
 │   └── app.js               # Frontend logic (upload, send, poll, download)
 ├── .env.example             # Template for environment variables
 ├── .gitignore               # Ignores node_modules/, .env, .DS_Store, etc.
+├── render.yaml              # Render.com deployment configuration
 ├── package.json             # Project metadata and dependencies
 └── README.md
 ```
@@ -212,7 +227,6 @@ The Express server exposes the following proxy routes:
 - **Signature field placement is automatic** -- placed at the bottom of page 1; no manual drag-and-drop positioning.
 - **Single Signeasy account** -- the app operates under the developer's own account using Client Credentials flow, not a multi-tenant setup.
 - **No persistent storage** -- envelope history is not saved across sessions.
-- **Local development environment** -- runs on `http://localhost`; no HTTPS or production deployment config.
 
 ---
 
@@ -226,7 +240,7 @@ The Express server exposes the following proxy routes:
 | **Signing experience** | Opens in a new tab | Embed Signeasy's signing UI in an iframe within the app |
 | **Auth** | No user auth | Add login/session management for multi-user support |
 | **Storage** | In-memory (browser) | Persist envelope history in a database |
-| **Production** | localhost only | HTTPS, rate limiting, input validation, CI/CD |
+| **Production** | Deployed on Render (free tier) | Custom domain, rate limiting, input validation, CI/CD |
 
 ---
 
