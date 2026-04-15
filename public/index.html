@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signeasy eSignature Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>eSignature Demo</h1>
+      <p class="subtitle">Upload, send, track & download signed documents</p>
+    </header>
+
+    <!-- Step indicators -->
+    <div class="steps">
+      <div class="step active" data-step="1"><span class="step-num">1</span> Upload</div>
+      <div class="step" data-step="2"><span class="step-num">2</span> Send</div>
+      <div class="step" data-step="3"><span class="step-num">3</span> Track</div>
+    </div>
+
+    <!-- Step 1: Upload -->
+    <section id="step-upload" class="card">
+      <h2>Upload Document</h2>
+      <form id="upload-form">
+        <div class="file-drop" id="file-drop">
+          <input type="file" id="file-input" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" />
+          <p>Drag & drop a file here, or <span class="link">browse</span></p>
+          <p class="hint">PDF, DOC, DOCX, PNG, JPG (max 25 MB)</p>
+        </div>
+        <div id="file-name" class="file-name hidden"></div>
+        <button type="submit" class="btn" id="upload-btn" disabled>Upload Document</button>
+      </form>
+      <div id="upload-result" class="result hidden"></div>
+    </section>
+
+    <!-- Step 2: Send for Signature -->
+    <section id="step-send" class="card hidden">
+      <h2>Send for Signature</h2>
+      <form id="send-form">
+        <div class="form-group">
+          <label for="signer-first-name">Signer First Name *</label>
+          <input type="text" id="signer-first-name" required placeholder="John" />
+        </div>
+        <div class="form-group">
+          <label for="signer-last-name">Signer Last Name</label>
+          <input type="text" id="signer-last-name" placeholder="Doe" />
+        </div>
+        <div class="form-group">
+          <label for="signer-email">Signer Email *</label>
+          <input type="email" id="signer-email" required placeholder="john@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="message">Message (optional)</label>
+          <textarea id="message" rows="3" placeholder="Please sign this document."></textarea>
+        </div>
+        <button type="submit" class="btn" id="send-btn">Send for Signature</button>
+      </form>
+      <div id="send-result" class="result hidden"></div>
+    </section>
+
+    <!-- Step 3: Track & Download -->
+    <section id="step-track" class="card hidden">
+      <h2>Signature Status</h2>
+      <div id="status-info" class="status-panel">
+        <div class="status-row">
+          <span class="label">Envelope ID:</span>
+          <span id="display-envelope-id" class="value">-</span>
+        </div>
+        <div class="status-row">
+          <span class="label">Status:</span>
+          <span id="display-status" class="value badge badge-pending">-</span>
+        </div>
+        <div class="status-row">
+          <span class="label">Signer:</span>
+          <span id="display-signer" class="value">-</span>
+        </div>
+        <div class="status-row">
+          <span class="label">Signer Status:</span>
+          <span id="display-signer-status" class="value">-</span>
+        </div>
+      </div>
+      <div id="signing-link-box" class="signing-link-box hidden">
+        <p>Share this link with the signer (or click to sign yourself):</p>
+        <a id="signing-link" href="#" target="_blank" class="signing-url">Loading...</a>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-secondary" id="refresh-btn">Refresh Status</button>
+        <button class="btn" id="download-btn" disabled>Download Signed Document</button>
+      </div>
+      <div id="track-result" class="result hidden"></div>
+    </section>
+
+    <!-- Manual envelope lookup -->
+    <section class="card" id="lookup-section">
+      <h2>Look Up Existing Envelope</h2>
+      <div class="form-group inline">
+        <input type="number" id="lookup-id" placeholder="Enter envelope ID" />
+        <button class="btn btn-secondary" id="lookup-btn">Look Up</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
